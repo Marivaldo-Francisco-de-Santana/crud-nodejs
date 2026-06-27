@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<h2>Lista de Clientes</h2>
+
+<a href="/clientes/novo">Novo Cliente</a>
+
+<br><br>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Telefone</th>
+        <th>CPF</th> <!-- Nova Coluna -->
+        <th>CNPJ</th> <!-- Nova Coluna -->
+        <th>Ações</th>
+    </tr>
+
+    <% clientes.forEach(cliente => { %>
+        <tr>
+            <td><%= cliente.id %></td>
+            <td><%= cliente.nome %></td>
+            <td><%= cliente.email %></td>
+            <td><%= cliente.telefone || '-' %></td>
+            <td><%= cliente.cpf || '-' %></td> <!-- Exibe o CPF ou um traço se estiver vazio -->
+            <td><%= cliente.cnpj || '-' %></td> <!-- Exibe o CNPJ ou um traço se estiver vazio -->
+            <td>
+                <a href="/clientes/editar/<%= cliente.id %>">Editar</a> | 
+                <a href="/clientes/excluir/<%= cliente.id %>"
+                   onclick="return confirm('Deseja excluir este cliente?')">
+                    Excluir
+                </a>
+            </td>
+        </tr>
+    <% }) %>
+</table>
+
+<%- include('partials/footer') %>
+
